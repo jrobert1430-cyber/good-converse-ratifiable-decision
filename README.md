@@ -1,5 +1,7 @@
 # Generalized Converse of Good's Theorem & EDT/CDT/Ratifiability/FDT Exploitability Frontier
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070924.svg)](https://doi.org/10.5281/zenodo.25070924)
+
 Standalone, machine-checked (`Init`-only Lean 4.36.0 + zero-dependency exact rational Python verifier) formalization of two foundational problems in Bayesian decision theory (`PHIL-04`):
 
 1. **Pillar A — Exact Generalized Converse of Good's Theorem Outside Certain Learning:**
