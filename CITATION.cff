@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or exact verifier, please cite it as below."
+title: "Generalized Converse of Good's Theorem and the EDT/CDT/Ratifiability/FDT Exploitability Frontier"
+type: software
+authors:
+  - family-names: Roberts
+    given-names: Josh
+license: MIT
+date-released: "2026-12-10"
+keywords:
+  - decision theory
+  - Good's theorem
+  - value of information
+  - causal decision theory
+  - evidential decision theory
+  - ratifiability
+  - functional decision theory
+  - Lean 4
