@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generalized Converse of Good's Theorem &amp; Decision Theory Frontier (Lean 4)</title>
+  <meta name="description" content="Standalone Init-only Lean 4.36.0 and exact rational formalization of the generalized converse of Good's theorem (M-matrix Farkas cone, 2-act vs 3-act separation) and the 6-pair EDT/CDT/Ratifiability/FDT frontier.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Init-Only Lean 4.36.0 &amp; Exact Rational Verification (PHIL-04)</div>
+  <h1>Generalized Converse of Good's Theorem &amp; Decision Theory Frontier</h1>
+  <p class="lead">Machine-checked characterization of non-negative Value of Information outside certain learning (<code>M</code>-matrix Farkas cone) and a payoff-derived separation of CDT, Ratifiable CDT, EDT, and FDT.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/good-converse-ratifiable-decision">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/good-converse-ratifiable-decision/blob/main/lean/GoodConverseDecision.lean">GoodConverseDecision.lean</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/good-converse-ratifiable-decision/blob/main/verify.py">verify.py</a>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.25070924">Zenodo DOI 10.5281/zenodo.25070924</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Outside certain learning, never hurting expected utility (<code>VOI ≥ 0</code> across all finite decision problems) does <strong>not</strong> force Bayesian conditionalization—and passing every binary 2-act bet is <strong>strictly insufficient</strong> once 3 or more acts exist (<code>VOI = −1/33 &lt; 0</code> in <code>Theorem 7</code>). The exact universal boundary is the <strong>M-matrix / coarsened-dominated-garbling Farkas cone</strong>, verified across <code>15</code> <code>Init</code>-only Lean 4.36.0 theorems with zero <code>sorry</code> alongside a complete <code>C(4,2) = 6</code> pairwise separation of CDT, Ratifiable CDT, EDT, and FDT.
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Lean 4.36.0 Kernel</div>
+      <div class="v good">15 / 15</div>
+      <div class="s">0 sorry · 0 warnings · Init-only</div>
+    </div>
+    <div class="stat">
+      <div class="k">2-Act Blind Spot (Thm 7)</div>
+      <div class="v bad">VOI = −1/33</div>
+      <div class="s">Passes 15/15 2-act subsets; fails 3-act</div>
+    </div>
+    <div class="stat">
+      <div class="k">Non-Shrinkage Safe (Thm 6)</div>
+      <div class="v good">0 / 500 Neg</div>
+      <div class="s">403/500 &gt; 0 · Q₁=(1/3,2/3,0)</div>
+    </div>
+    <div class="stat">
+      <div class="k">4-Theory Frontier (Thm 14)</div>
+      <div class="v good">6 / 6 Pairs</div>
+      <div class="s">All C(4,2) pairs payoff-separated</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Overview diagram of Pillar A (M-matrix Farkas cone, 2-act vs 3-act separation, boundary witnesses) and Pillar B (CDT, Rat-CDT, EDT, FDT frontier)">
+    <figcaption><strong>Left (Pillar A):</strong> Nested characterization of universal <code>VOI ≥ 0</code> from the M-matrix Farkas cone down to binary shrinkage (<code>r = 2</code>) and certain-learning Bayes collapse, contrasted with the strict 2-act vs. 3-act blind spot and in-simplex failure witnesses. <strong>Right (Pillar B):</strong> Exact payoff-derived separation of CDT, Pure-Ratifiable CDT, EDT, and FDT across five canonical predictor games.</figcaption>
+  </figure>
+
+  <h2>1. Pillar A — Generalized Converse of Good's Theorem</h2>
+  <p>After collapsing signals/cells with identical reported posteriors into <code>{R₁, …, Rᵣ}</code> (aggregated joint measures <code>wⱼ = ∑_{i: Qᵢ=Rⱼ} P|_{Eᵢ}</code>) and setting <code>J = {j : Rⱼ ≠ P}</code>, universal <code>VOI ≥ 0</code> across all finite act counts <code>m ≥ 1</code> is characterized by the <strong>M-matrix Farkas cone</strong>:</p>
+  <pre><code>wⱼ + γⱼ P + ∑_{ℓ ∈ J \ {j}} λ_{ℓ,j} R_ℓ  =  (μⱼ + ∑_{ℓ ∈ J \ {j}} λ_{j,ℓ}) Rⱼ    (μⱼ, γⱼ, λ_{j,ℓ} ≥ 0)</code></pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Theorem / Witness</th>
+        <th>Parameters &amp; Rule</th>
+        <th class="num">2-Act VOI</th>
+        <th class="num">General m-Act VOI</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Thm 1 &amp; Thm 5</strong> (M-Matrix Cone)</td>
+        <td>All finite <code>(n, r, m)</code>; Brier perturbation for strict max</td>
+        <td class="num">≥ 0</td>
+        <td class="num">≥ 0 (universal)</td>
+        <td class="pill-good">Exact iff (via Farkas)</td>
+      </tr>
+      <tr>
+        <td><strong>Thm 3a &amp; 3b</strong> (Certain Learning)</td>
+        <td><code>Qᵢ(Eᵢ) = 1</code>, disjoint partition</td>
+        <td class="num">−p_E (p_A q_E − q_A p_E)²</td>
+        <td class="num">≥ 0 iff Bayes</td>
+        <td class="pill-good">Collapses to Bayes</td>
+      </tr>
+      <tr>
+        <td><strong>Thm 4</strong> (Binary Collapse)</td>
+        <td><code>r = 2</code>, arbitrary state count <code>n</code></td>
+        <td class="num">≥ 0 iff shrinkage</td>
+        <td class="num">≥ 0 iff conv{P, Pⱼ}</td>
+        <td class="pill-good">Collapses to shrinkage</td>
+      </tr>
+      <tr>
+        <td><strong>Thm 6</strong> (Non-Shrinkage Rule)</td>
+        <td><code>n=3, k=3</code>, <code>Q₁ = (1/3, 2/3, 0) ∉ conv{P, P₁}</code></td>
+        <td class="num">≥ 0</td>
+        <td class="num">0/500 neg (403/500 &gt; 0)</td>
+        <td class="pill-good">Safe via M-matrix</td>
+      </tr>
+      <tr>
+        <td><strong>Thm 7</strong> (2-Act Blind Spot)</td>
+        <td><code>n=3, r=4</code>, <code>R₃ = (4,3,3)/10</code> inside hull</td>
+        <td class="num">≥ 0 (15/15 subsets)</td>
+        <td class="num">−1/33 (3-act)</td>
+        <td class="pill-bad">Strict separation</td>
+      </tr>
+      <tr>
+        <td><strong>Thm 8 (C1, C3)</strong> (Controls)</td>
+        <td>Bayes (<code>θ = 1</code>) &amp; shrinkage (<code>θ = 1/2</code>) on <code>U_pos</code></td>
+        <td class="num">+5/3</td>
+        <td class="num">≥ 0 (universal)</td>
+        <td class="pill-good">Safe control</td>
+      </tr>
+      <tr>
+        <td><strong>Thm 8 (C2a, C2b)</strong> (No-Update)</td>
+        <td><code>θ = 0</code>: posterior-consistent vs. cell-dependent tie</td>
+        <td class="num">0 vs. −2/3</td>
+        <td class="num">0 vs. −2/3</td>
+        <td class="pill-bad">Tie-break matters</td>
+      </tr>
+      <tr>
+        <td><strong>Thm 8 (F1–F3)</strong> (Boundary Failures)</td>
+        <td>Over (<code>θ=3/2</code>), Rev (<code>θ=−1/2</code>), Off-Ray <code>Q₁=(2/5,1/5,2/5)</code></td>
+        <td class="num">−1/8, −1, −1/3</td>
+        <td class="num">&lt; 0 (strict max)</td>
+        <td class="pill-bad">Exploitable</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Pillar B — EDT / CDT / Ratifiability / FDT Separation Frontier</h2>
+  <p><code>Theorems 9–14</code> give parametric integer proofs of feasibility and exploitability thresholds across five canonical predictor games and prove all <code>C(4,2) = 6</code> pairwise inequalities directly from payoff equations (no hardcoded verdict tables).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Game (Theorem)</th>
+        <th>CDT</th>
+        <th>Ratifiable CDT</th>
+        <th>EDT</th>
+        <th>FDT</th>
+        <th>Exact Quantitative Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Newcomb</strong> (<code>Thm 9</code>)</td>
+        <td class="pill-bad">TwoBox</td>
+        <td class="pill-bad">TwoBox</td>
+        <td class="pill-good">OneBox</td>
+        <td class="pill-good">OneBox</td>
+        <td>CDT deficit = <code>(2q−1)M − B</code> (<code>799</code> at <code>M=1000, B=1, q=9/10</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Smoking Lesion</strong> (<code>Thm 10</code>)</td>
+        <td class="pill-good">Smoke</td>
+        <td class="pill-good">Smoke</td>
+        <td class="pill-bad">Abstain</td>
+        <td class="pill-good">Smoke</td>
+        <td>EDT picks dominated act iff <code>(q₁−q₀)c &gt; s</code></td>
+      </tr>
+      <tr>
+        <td><strong>Death in Damascus</strong> (<code>Thm 11</code>)</td>
+        <td>Unstable</td>
+        <td class="pill-bad">∅ (0 pure)</td>
+        <td>—</td>
+        <td>—</td>
+        <td><code>q &gt; 1/2</code>: unique equilibrium <code>x* = 1/2</code>; anti-monotonic</td>
+      </tr>
+      <tr>
+        <td><strong>Adversarial Offer</strong> (<code>Thm 12</code>)</td>
+        <td class="pill-bad">Buy (all priors)</td>
+        <td class="pill-bad">∅ (0 pure)</td>
+        <td class="pill-good">Refuse</td>
+        <td class="pill-good">Refuse</td>
+        <td><code>(1−q)W &lt; C &lt; W/2</code>: loss <code>−1/4</code>, opt-out fee <code>−1/5</code></td>
+      </tr>
+      <tr>
+        <td><strong>Psychopath Button</strong> (<code>Thm 13</code>)</td>
+        <td>Press</td>
+        <td class="pill-bad">∅ (0 pure)</td>
+        <td class="pill-good">Refrain</td>
+        <td>—</td>
+        <td>Convexity forces <code>p₀ &lt; g/(g+L) &lt; p₁</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Assumptions, Verification &amp; How to Challenge / Reproduce</h2>
+  <ul>
+    <li><strong>Posterior-Determined Choice Assumption:</strong> Collapsing cells with equal posteriors and keeping <code>Rⱼ = P</code> on <code>a₀</code> assumes choice depends only on the reported posterior. Breaking this assumption via cell-dependent tie-breaking yields <code>VOI = −2/3 &lt; 0</code> even with zero updating (<code>Thm 8 C2b</code>). When active posteriors are pairwise distinct and distinct from <code>P</code>, <code>Theorem 1</code> holds for arbitrary tie-breaking.</li>
+    <li><strong>Classical Farkas Bridge:</strong> <code>Theorem 5</code> constructively lifts any weak primal witness <code>u</code> via a Brier perturbation to a strictly-unique-maximizer <code>(r+1)</code>-act counterexample. The dual-to-primal step (<code>¬∃ MMatrixCert ⇒ ∃ u</code>) invokes finite-dimensional Farkas's Lemma over <code>ℚ</code>, checked across <code>6,000+</code> exact LP/Z3 queries (<code>scripts/explore_good_converse.py</code>, <code>scripts/verify_exact_pillars.py</code>).</li>
+    <li><strong>Lean Kernel Hygiene Gate:</strong> <code>verify.py</code> audits <code>lean/GoodConverseDecision.lean</code> for zero forbidden tokens (<code>sorry</code>, <code>admit</code>, <code>native_decide</code>, <code>unsafe</code>, <code>implemented_by</code>, <code>partial</code>, <code>axiom</code>, <code>import Mathlib</code>), compiles with <code>-DwarningAsError=true</code>, and verifies <code>#print axioms ⊆ {Classical.choice, Quot.sound, propext}</code> for all 15 main theorems.</li>
+  </ul>
+  <pre><code># 1. Pure stdlib Python exact rational + Lean 4.36.0 strict hygiene audit (zero third-party deps)
+python3 verify.py
+
+# 2. Standalone Init-only Lean 4.36.0 kernel check directly
+ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 lean -DwarningAsError=true lean/GoodConverseDecision.lean
+
+# 3. Optional Z3 QF_LRA Farkas &amp; Pillar B verifier (requires z3-solver, numpy, scipy)
+python3 scripts/verify_exact_pillars.py</code></pre>
+
+  <footer>
+    Literature context: Good (1967), Brown (1976), Huttegger (2014), Gibbard &amp; Harper (1978), Egan (2007), Gallow (2020, 2024), Oesterheld &amp; Conitzer (2021), and Bell, Linsefors, Oesterheld &amp; Skalse (2021). Repository by Josh Roberts · MIT License · <a href="https://doi.org/10.5281/zenodo.25070924">10.5281/zenodo.25070924</a>.
+  </footer>
+</main>
+</body>
+</html>

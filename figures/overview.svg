@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Overview of Generalized Converse of Good's Theorem and Decision Theory Separation Frontier">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .title { font-size: 15.5px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-size: 11px; fill: #94a3b8; }
+      .sec-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; fill: #38bdf8; }
+      .sec-label-p { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; fill: #a78bfa; }
+      .card-title { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+      .card-body { font-size: 10.8px; fill: #cbd5e1; }
+      .muted { font-size: 10px; fill: #94a3b8; }
+      .th { font-size: 10px; font-weight: 700; fill: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+      .td-game { font-size: 10.8px; font-weight: 600; fill: #f8fafc; }
+      .td-sub { font-size: 9.5px; fill: #94a3b8; }
+      .badge-ok { font-size: 10.5px; font-weight: 700; fill: #4ade80; }
+      .badge-bad { font-size: 10.5px; font-weight: 700; fill: #f87171; }
+      .badge-warn { font-size: 10.5px; font-weight: 700; fill: #fbbf24; }
+      .badge-mut { font-size: 10.5px; font-weight: 600; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" rx="12" fill="#0f172a"/>
+
+  <!-- Header -->
+  <text x="24" y="33" class="sans title">Generalized Converse of Good's Theorem &amp; Decision Theory Frontier</text>
+  <text x="24" y="51" class="sans subtitle">Standalone Init-only Lean 4.36.0 Formalization · Zero-Dependency Exact Rational Verifier · DOI 10.5281/zenodo.25070924</text>
+
+  <rect x="706" y="18" width="234" height="28" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="823" y="36" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#4ade80">15 Theorems · 0 sorry · 0 warnings</text>
+
+  <!-- LEFT PANEL: PILLAR A -->
+  <rect x="20" y="66" width="450" height="316" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="36" y="88" class="sans sec-label">PILLAR A · EXACT CONVERSE OF GOOD'S THEOREM (OUTSIDE CERTAINTY)</text>
+
+  <!-- Box 1: M-Matrix Farkas Cone -->
+  <rect x="34" y="98" width="422" height="96" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="46" y="117" class="sans card-title">M-Matrix / Coarsened-Garbling Farkas Cone (Thm 1, 5)</text>
+  <text x="46" y="133" class="sans card-body">Exact universal VOI ≥ 0 characterization across all finite (n, r, m)</text>
+  <text x="46" y="149" class="sans card-body">Anti-vacuity (Thm 6): Q₁=(1/3,2/3,0) ∉ shrinkage → 0/500 neg VOI (403/500 &gt; 0)</text>
+  <rect x="46" y="158" width="398" height="26" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="245" y="175" text-anchor="middle" class="sans" font-size="10.2" fill="#a78bfa" font-weight="600">Sub-cone: Shrinkage conv{P, Pᵢ} (Cor 2) · Exact at r=2 (Thm 4) · Bayes if Qᵢ(Eᵢ)=1 (Thm 3a/b)</text>
+
+  <!-- Box 2: 2-Act vs 3-Act Blind Spot -->
+  <rect x="34" y="204" width="422" height="86" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="1.2"/>
+  <text x="46" y="223" class="sans card-title">Binary-Decision Blind Spot: 2-Act vs. 3-Act Separation (Thm 7 · n=3, r=4)</text>
+  <text x="46" y="241" class="sans card-body">• Passes ALL 15/15 nonempty 2-act subsets (9 Farkas + 6 unrealizable proofs)</text>
+  <text x="46" y="258" class="sans card-body">• Fails 3-act game (unique maximizers, R₃ inside hull): exact VOI = −1/33 &lt; 0</text>
+  <text x="46" y="275" class="sans muted">2-act calibration alone is strictly insufficient for m ≥ 3 acts outside certain learning</text>
+
+  <!-- Box 3: Boundary Failure Witnesses -->
+  <rect x="34" y="299" width="422" height="70" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="46" y="317" class="sans" font-size="10.2" font-weight="700" fill="#cbd5e1">STRICT NEGATIVE-VOI CONTROLS &amp; IN-SIMPLEX FAILURES (THM 8)</text>
+
+  <rect x="46" y="325" width="95" height="34" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="93" y="339" text-anchor="middle" class="sans muted">Over (θ=3/2)</text>
+  <text x="93" y="353" text-anchor="middle" class="mono badge-bad">VOI = −1/8</text>
+
+  <rect x="147" y="325" width="95" height="34" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="194" y="339" text-anchor="middle" class="sans muted">Rev (θ=−1/2)</text>
+  <text x="194" y="353" text-anchor="middle" class="mono badge-bad">VOI = −1</text>
+
+  <rect x="248" y="325" width="95" height="34" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="295" y="339" text-anchor="middle" class="sans muted">Off-Ray Q₁</text>
+  <text x="295" y="353" text-anchor="middle" class="mono badge-bad">VOI = −1/3</text>
+
+  <rect x="349" y="325" width="95" height="34" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="396" y="339" text-anchor="middle" class="sans muted">Cell Tie (θ=0)</text>
+  <text x="396" y="353" text-anchor="middle" class="mono badge-bad">VOI = −2/3</text>
+
+  <!-- RIGHT PANEL: PILLAR B -->
+  <rect x="490" y="66" width="450" height="316" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="506" y="88" class="sans sec-label-p">PILLAR B · EDT / CDT / RATIFIABILITY / FDT FRONTIER (THMS 9–14)</text>
+
+  <!-- Table Container -->
+  <rect x="504" y="98" width="422" height="206" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <!-- Table Header -->
+  <rect x="504" y="98" width="422" height="26" rx="8" fill="#172033"/>
+  <line x1="504" y1="124" x2="926" y2="124" stroke="#334155" stroke-width="1"/>
+  <text x="514" y="115" class="sans th">Predictor Game</text>
+  <text x="676" y="115" text-anchor="middle" class="sans th">CDT</text>
+  <text x="746" y="115" text-anchor="middle" class="sans th">Rat-CDT</text>
+  <text x="818" y="115" text-anchor="middle" class="sans th">EDT</text>
+  <text x="886" y="115" text-anchor="middle" class="sans th">FDT</text>
+
+  <!-- Row 1: Newcomb -->
+  <line x1="504" y1="160" x2="926" y2="160" stroke="#334155" stroke-width="0.8"/>
+  <text x="514" y="139" class="sans td-game">Newcomb (Thm 9)</text>
+  <text x="514" y="152" class="sans td-sub">M=1000, B=1, q=9/10 · deficit 799</text>
+  <text x="676" y="145" text-anchor="middle" class="sans badge-bad">TwoBox</text>
+  <text x="746" y="145" text-anchor="middle" class="sans badge-bad">TwoBox</text>
+  <text x="818" y="145" text-anchor="middle" class="sans badge-ok">OneBox</text>
+  <text x="886" y="145" text-anchor="middle" class="sans badge-ok">OneBox</text>
+
+  <!-- Row 2: Smoking Lesion -->
+  <line x1="504" y1="196" x2="926" y2="196" stroke="#334155" stroke-width="0.8"/>
+  <text x="514" y="175" class="sans td-game">Smoking Lesion (Thm 10)</text>
+  <text x="514" y="188" class="sans td-sub">s=1, c=10, q₁=9/10, q₀=1/10</text>
+  <text x="676" y="181" text-anchor="middle" class="sans badge-ok">Smoke</text>
+  <text x="746" y="181" text-anchor="middle" class="sans badge-ok">Smoke</text>
+  <text x="818" y="181" text-anchor="middle" class="sans badge-bad">Abstain</text>
+  <text x="886" y="181" text-anchor="middle" class="sans badge-ok">Smoke</text>
+
+  <!-- Row 3: Adversarial Offer -->
+  <line x1="504" y1="232" x2="926" y2="232" stroke="#334155" stroke-width="0.8"/>
+  <text x="514" y="211" class="sans td-game">Adversarial Offer (Thm 12)</text>
+  <text x="514" y="224" class="sans td-sub">W=3, C=1, q=3/4 · loss −1/4, fee −1/5</text>
+  <text x="676" y="217" text-anchor="middle" class="sans badge-bad">Buy (all)</text>
+  <text x="746" y="217" text-anchor="middle" class="sans badge-warn">∅ (0 pure)</text>
+  <text x="818" y="217" text-anchor="middle" class="sans badge-ok">Refuse</text>
+  <text x="886" y="217" text-anchor="middle" class="sans badge-ok">Refuse</text>
+
+  <!-- Row 4: Death in Damascus -->
+  <line x1="504" y1="268" x2="926" y2="268" stroke="#334155" stroke-width="0.8"/>
+  <text x="514" y="247" class="sans td-game">Death in Damascus (Thm 11)</text>
+  <text x="514" y="260" class="sans td-sub">q &gt; 1/2 · unique eq x* = 1/2</text>
+  <text x="676" y="253" text-anchor="middle" class="sans badge-warn">Unstable</text>
+  <text x="746" y="253" text-anchor="middle" class="sans badge-warn">∅ (0 pure)</text>
+  <text x="818" y="253" text-anchor="middle" class="sans badge-mut">—</text>
+  <text x="886" y="253" text-anchor="middle" class="sans badge-mut">—</text>
+
+  <!-- Row 5: Psychopath Button -->
+  <text x="514" y="283" class="sans td-game">Psychopath Button (Thm 13)</text>
+  <text x="514" y="296" class="sans td-sub">p₀ &lt; g/(g+L) &lt; p₁ by convexity</text>
+  <text x="676" y="289" text-anchor="middle" class="sans badge-warn">Press</text>
+  <text x="746" y="289" text-anchor="middle" class="sans badge-warn">∅ (0 pure)</text>
+  <text x="818" y="289" text-anchor="middle" class="sans badge-ok">Refrain</text>
+  <text x="886" y="289" text-anchor="middle" class="sans badge-mut">—</text>
+
+  <!-- Footer Summary Card -->
+  <rect x="504" y="313" width="422" height="56" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="516" y="332" class="sans card-title" fill="#4ade80">Master Payoff-Derived Separation (Thm 14)</text>
+  <text x="516" y="349" class="sans card-body">All C(4,2) = 6 pairs among {CDT, Rat-CDT, EDT, FDT} proven strictly distinct.</text>
+  <text x="516" y="362" class="sans muted">Verified across 6,000+ LP/Z3 checks &amp; Init-only Lean 4.36.0 kernel proofs.</text>
+</svg>
